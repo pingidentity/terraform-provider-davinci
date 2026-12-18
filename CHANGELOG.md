@@ -1,5 +1,9 @@
 ## 0.7.0 (Unreleased)
 
+NOTES:
+
+* Update Connector Reference Guide (01 December 2026). ([#644](https://github.com/pingidentity/terraform-provider-davinci/issues/644))
+
 ## 0.6.0 (08 May 2026)
 
 NOTES:
