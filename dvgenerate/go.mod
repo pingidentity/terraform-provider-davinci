@@ -1,6 +1,6 @@
 module github.com/pingidentity/terraform-provider-davinci/dvgenerate
 
-go 1.26.2
+go 1.26.10
 
 require github.com/samir-gandhi/davinci-client-go v0.13.0
 
