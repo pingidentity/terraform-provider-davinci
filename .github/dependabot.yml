@@ -6,26 +6,26 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      # Check for updates to GitHub Actions every week
       interval: "weekly"
 
-  # Maintain dependencies for Go modules
+  # Single PR for all root Go module updates
   - package-ecosystem: "gomod"
     directory: "/"
     schedule:
-      # Check for updates to Go modules every week
       interval: "weekly"
+    groups:
+      root-gomod:
+        patterns:
+          - "*"
 
-  # Maintain dependencies for Go modules for tools
+  # Single PR combining all Go module updates for /tools and /dvgenerate
   - package-ecosystem: "gomod"
-    directory: "/tools"
+    directories:
+      - "/tools"
+      - "/dvgenerate"
     schedule:
-      # Check for updates to Go modules every week
       interval: "weekly"
-
-  # Maintain dependencies for Go modules for tools
-  - package-ecosystem: "gomod"
-    directory: "/dvgenerate"
-    schedule:
-      # Check for updates to Go modules every week
-      interval: "weekly"
+    groups:
+      tools-and-dvgenerate:
+        patterns:
+          - "*"
