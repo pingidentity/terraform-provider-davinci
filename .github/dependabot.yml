@@ -8,20 +8,24 @@ updates:
     schedule:
       interval: "weekly"
 
-  # Maintain dependencies for Go modules
+  # Single PR for all root Go module updates
   - package-ecosystem: "gomod"
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      root-gomod:
+        patterns:
+          - "*"
 
-  # Maintain dependencies for Go modules for tools
+  # Single PR combining all Go module updates for /tools and /dvgenerate
   - package-ecosystem: "gomod"
-    directory: "/tools"
+    directories:
+      - "/tools"
+      - "/dvgenerate"
     schedule:
       interval: "weekly"
-
-  # Maintain dependencies for Go modules for dvgenerate
-  - package-ecosystem: "gomod"
-    directory: "/dvgenerate"
-    schedule:
-      interval: "weekly"
+    groups:
+      tools-and-dvgenerate:
+        patterns:
+          - "*"
