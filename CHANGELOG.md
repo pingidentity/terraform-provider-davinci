@@ -1,3 +1,5 @@
+## 0.7.0 (Unreleased)
+
 ## 0.6.0 (20 April 2026)
 
 NOTES:
