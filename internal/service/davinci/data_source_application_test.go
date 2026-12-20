@@ -42,11 +42,12 @@ func testAccDataSourceApplication_DefinedApplication_ByID(t *testing.T, withBoot
 			{
 				Config: hcl,
 				Check: resource.ComposeTestCheckFunc(
+					optionalCollectionCredentialHashCheck(dataSourceFullName),
 					resource.TestCheckResourceAttrPair(dataSourceFullName, "id", resourceFullName, "id"),
 					resource.TestCheckResourceAttrPair(dataSourceFullName, "environment_id", resourceFullName, "environment_id"),
 					resource.TestCheckResourceAttrPair(dataSourceFullName, "name", resourceFullName, "name"),
 					resource.TestCheckResourceAttrPair(dataSourceFullName, "api_key_enabled", resourceFullName, "api_key_enabled"),
-					resource.TestCheckResourceAttrPair(dataSourceFullName, "api_keys", resourceFullName, "api_keys"),
+					resource.TestCheckResourceAttrPair(dataSourceFullName, "api_key_hashes", resourceFullName, "api_key_hashes"),
 					resource.TestCheckResourceAttrPair(dataSourceFullName, "metadata", resourceFullName, "metadata"),
 					resource.TestCheckResourceAttrPair(dataSourceFullName, "user_pools", resourceFullName, "user_pools"),
 					resource.TestCheckResourceAttrPair(dataSourceFullName, "user_portal", resourceFullName, "user_portal"),
@@ -86,13 +87,14 @@ func TestAccDataSourceApplication_BootstrapApplication_ByID_WithBootstrap(t *tes
 			{
 				Config: hcl,
 				Check: resource.ComposeTestCheckFunc(
+					optionalCollectionCredentialHashCheck(dataSourceFullName),
 					resource.TestMatchResourceAttr(dataSourceFullName, "id", verify.P1DVResourceIDRegexpFullString),
 					resource.TestMatchResourceAttr(dataSourceFullName, "environment_id", verify.P1ResourceIDRegexpFullString),
 					resource.TestCheckResourceAttr(dataSourceFullName, "name", "PingOne SSO Connection"),
 					resource.TestCheckResourceAttr(dataSourceFullName, "api_key_enabled", "true"),
-					resource.TestCheckResourceAttr(dataSourceFullName, "api_keys.%", "2"),
-					resource.TestMatchResourceAttr(dataSourceFullName, "api_keys.prod", regexp.MustCompile(`^[a-z0-9]+$`)),
-					resource.TestMatchResourceAttr(dataSourceFullName, "api_keys.test", regexp.MustCompile(`^[a-z0-9]+$`)),
+					optionalAPIKeyHashCountCheck(dataSourceFullName),
+					optionalCredentialHashCheck(dataSourceFullName, "api_key_hashes.prod"),
+					optionalCredentialHashCheck(dataSourceFullName, "api_key_hashes.test"),
 					resource.TestCheckResourceAttr(dataSourceFullName, "metadata.rp_name", "PingOne SSO Connection"),
 					resource.TestCheckResourceAttr(dataSourceFullName, "user_pools.%", "2"),
 					resource.TestCheckResourceAttr(dataSourceFullName, "user_pools.connection_id", "defaultUserPool"),

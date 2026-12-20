@@ -12,6 +12,8 @@ description: |-
 
 !> **Data Source Deprecation Notice** **This data source is now deprecated as of April 2026.** Use the [`pingone_davinci_application` data source in the PingOne Terraform provider](https://registry.terraform.io/providers/pingidentity/pingone/latest/docs/data-sources/davinci_applications) instead. Migration guidance can be found in the [Migrate from Legacy DaVinci Provider](https://registry.terraform.io/providers/pingidentity/davinci/latest/docs/guides/migrate-from-legacy-provider) guide.
 
+~> **Breaking change:** The read-only `api_keys` and `oauth.values.client_secret` attributes have been removed and replaced with `api_key_hashes` and `oauth.values.client_secret_hash`. These fingerprints do not authenticate to PingOne. Update dependent output references before upgrading. Historical Terraform state files and backups may contain plaintext credentials and must be handled securely.
+
 ## Example Usage
 
 ```terraform
@@ -50,7 +52,7 @@ Optional:
 Read-Only:
 
 - `api_key_enabled` (Boolean)
-- `api_keys` (Map of String)
+- `api_key_hashes` (Map of String)
 - `created_date` (Number)
 - `customer_id` (String)
 - `environment_id` (String)
@@ -78,7 +80,7 @@ Read-Only:
 
 - `allowed_grants` (Set of String)
 - `allowed_scopes` (Set of String)
-- `client_secret` (String)
+- `client_secret_hash` (String)
 - `enabled` (Boolean)
 - `enforce_signed_request_openid` (Boolean)
 - `logout_uris` (Set of String)

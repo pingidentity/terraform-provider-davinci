@@ -16,7 +16,7 @@ import (
 
 func ResourceApplication() *schema.Resource {
 	return &schema.Resource{
-		DeprecationMessage: "This resource is deprecated and will be removed in a future release. Use the `pingone_davinci_application` resource in the PingOne Terraform provider instead (https://registry.terraform.io/providers/pingidentity/pingone/latest/docs/resources/davinci_application). For more information, see https://github.com/pingidentity/terraform-provider-davinci/issues/601",
+		DeprecationMessage: "This resource is deprecated and will be removed in a future release. Use the `pingone_davinci_application` resource in the PingOne Terraform provider instead (https://registry.terraform.io/providers/pingidentity/pingone/latest/docs/resources/davinci_application). For more information, see https://github.com/pingidentity/terraform-provider-davinci/issues/601. The read-only credential attributes `api_keys` and `oauth.values.client_secret` have been replaced by `api_key_hashes` and `oauth.values.client_secret_hash`. Hashes cannot be used for authentication; update references before upgrading. Historical state files/backups can contain cleartext credentials and must be handled securely.",
 		CreateContext:      resourceApplicationCreate,
 		ReadContext:        resourceApplicationRead,
 		UpdateContext:      resourceApplicationUpdate,
@@ -51,13 +51,12 @@ func ResourceApplication() *schema.Resource {
 				Default:     true,
 				Description: "A boolean that specifies whether the API key is enabled for the application.",
 			},
-			"api_keys": {
+			"api_key_hashes": {
 				Type:        schema.TypeMap,
 				Computed:    true,
-				Description: "A map of strings that represents the application's API Key.",
+				Description: "A map of SHA-256 fingerprints for the application's `prod` and `test` API keys, in `sha256:<64 hex characters>` format. Empty when not supplied by the API.",
 				Elem: &schema.Schema{
-					Type:      schema.TypeString,
-					Sensitive: true,
+					Type: schema.TypeString,
 				},
 			},
 			"metadata": {
@@ -227,11 +226,10 @@ func ResourceApplication() *schema.Resource {
 										Default:     true,
 										Description: "A boolean that enables/disables the OAuth 2.0 configuration for the application.",
 									},
-									"client_secret": {
+									"client_secret_hash": {
 										Type:        schema.TypeString,
 										Computed:    true,
-										Sensitive:   true,
-										Description: "The client secret for the OIDC application.",
+										Description: "The SHA-256 fingerprint of the OAuth client secret in `sha256:<64 hex characters>` format. Empty when not supplied by the API.",
 									},
 									"enforce_signed_request_openid": {
 										Type:        schema.TypeBool,
@@ -711,10 +709,6 @@ func expandApp(d *schema.ResourceData) (*dv.AppUpdate, error) {
 			oamValuesMap := oamValues[0].(map[string]interface{})
 			oaUpdate.Values = &dv.OauthValues{
 				Enabled: oamValuesMap["enabled"].(bool),
-			}
-
-			if v, ok := oamValuesMap["client_secret"].(string); ok {
-				oaUpdate.Values.ClientSecret = &v
 			}
 
 			if v, ok := oamValuesMap["enforce_signed_request_openid"].(bool); ok {

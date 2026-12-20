@@ -17,7 +17,7 @@ import (
 
 func DataSourceApplications() *schema.Resource {
 	return &schema.Resource{
-		DeprecationMessage: "This data source is deprecated and will be removed in a future release. Use the `pingone_davinci_application` data source in the PingOne Terraform provider instead (https://registry.terraform.io/providers/pingidentity/pingone/latest/docs/data-sources/davinci_applications). For more information, see https://github.com/pingidentity/terraform-provider-davinci/issues/601",
+		DeprecationMessage: "This data source is deprecated and will be removed in a future release. Use the `pingone_davinci_application` data source in the PingOne Terraform provider instead (https://registry.terraform.io/providers/pingidentity/pingone/latest/docs/data-sources/davinci_applications). For more information, see https://github.com/pingidentity/terraform-provider-davinci/issues/601. The read-only credential attributes `api_keys` and `oauth.values.client_secret` have been replaced by `api_key_hashes` and `oauth.values.client_secret_hash`. Hashes cannot be used for authentication; update references before upgrading. Historical state files/backups can contain cleartext credentials and must be handled securely.",
 		ReadContext:        dataSourceApplicationsRead,
 		Schema: map[string]*schema.Schema{
 			"environment_id": {
@@ -62,13 +62,12 @@ func DataSourceApplications() *schema.Resource {
 							Computed:    true,
 							Description: "A boolean that specifies whether the API key is enabled for the application.",
 						},
-						"api_keys": {
+						"api_key_hashes": {
 							Type:        schema.TypeMap,
 							Computed:    true,
-							Description: "A map of strings that represents the application's API Key.",
+							Description: "A map of SHA-256 fingerprints for the application's `prod` and `test` API keys, in `sha256:<64 hex characters>` format. Empty when not supplied by the API.",
 							Elem: &schema.Schema{
-								Type:      schema.TypeString,
-								Sensitive: true,
+								Type: schema.TypeString,
 							},
 						},
 						"metadata": {
@@ -227,11 +226,10 @@ func DataSourceApplications() *schema.Resource {
 													Computed:    true,
 													Description: "A boolean that enables/disables the OAuth 2.0 configuration for the application.",
 												},
-												"client_secret": {
+												"client_secret_hash": {
 													Type:        schema.TypeString,
 													Computed:    true,
-													Sensitive:   true,
-													Description: "The client secret for the OIDC application.",
+													Description: "The SHA-256 fingerprint of the OAuth client secret in `sha256:<64 hex characters>` format. Empty when not supplied by the API.",
 												},
 												"enforce_signed_request_openid": {
 													Type:        schema.TypeBool,
@@ -434,6 +432,20 @@ func dataSourceApplicationsRead(ctx context.Context, d *schema.ResourceData, met
 	return diags
 }
 
+func flattenAPIKeyHashes(keys *dv.APIKeys) map[string]interface{} {
+	hashes := map[string]interface{}{}
+	if keys == nil {
+		return hashes
+	}
+	if keys.ProdHash != nil && *keys.ProdHash != "" {
+		hashes["prod"] = *keys.ProdHash
+	}
+	if keys.TestHash != nil && *keys.TestHash != "" {
+		hashes["test"] = *keys.TestHash
+	}
+	return hashes
+}
+
 func flattenApp(app *dv.App) (map[string]interface{}, error) {
 	a := map[string]interface{}{
 		"environment_id":  app.CompanyID,
@@ -442,10 +454,7 @@ func flattenApp(app *dv.App) (map[string]interface{}, error) {
 		"created_date":    app.CreatedDate.UnixMilli(),
 		"api_key_enabled": app.APIKeyEnabled,
 
-		"api_keys": map[string]interface{}{
-			"prod": app.APIKeys.Prod,
-			"test": app.APIKeys.Test,
-		},
+		"api_key_hashes": flattenAPIKeyHashes(app.APIKeys),
 		"metadata": map[string]interface{}{
 			"rp_name": app.Metadata.RpName,
 		},
@@ -478,7 +487,7 @@ func flattenApp(app *dv.App) (map[string]interface{}, error) {
 		if app.Oauth.Values != nil {
 			amap[0] = map[string]interface{}{"enabled": app.Oauth.Enabled, "values": []map[string]interface{}{{
 				"enabled":                       app.Oauth.Values.Enabled,
-				"client_secret":                 app.Oauth.Values.ClientSecret,
+				"client_secret_hash":            app.Oauth.Values.ClientSecretHash,
 				"enforce_signed_request_openid": app.Oauth.Values.EnforceSignedRequestOpenid,
 				"sp_jwks_url":                   app.Oauth.Values.SpjwksUrl,
 				"sp_jwks_openid":                app.Oauth.Values.SpJwksOpenid,
