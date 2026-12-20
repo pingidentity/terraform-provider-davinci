@@ -2,7 +2,7 @@ module github.com/pingidentity/terraform-provider-davinci/dvgenerate
 
 go 1.26.2
 
-require github.com/samir-gandhi/davinci-client-go v0.13.0
+require github.com/samir-gandhi/davinci-client-go v0.14.0
 
 require (
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
