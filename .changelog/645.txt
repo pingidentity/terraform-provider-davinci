@@ -1,0 +1,23 @@
+```release-note:breaking-change
+`resource/davinci_application`: Removed the read-only `api_keys` and `oauth.values.client_secret` attributes. Downstream references to these secret outputs must migrate to an alternative source for credentials. Historical Terraform state files and backups may contain cleartext secrets and must be handled securely.
+```
+
+```release-note:enhancement
+`resource/davinci_application`: Added computed `api_key_hashes.prod`, `api_key_hashes.test`, and `oauth.values.client_secret_hash` comparison metadata when supplied by the API. These are SHA-256 fingerprints, not credentials used for authentication.
+```
+
+```release-note:breaking-change
+`data-source/davinci_application`: Removed the read-only `api_keys` and `oauth.values.client_secret` attributes. Downstream references to these secret outputs must migrate to an alternative source for credentials. Historical Terraform state files and backups may contain cleartext secrets and must be handled securely.
+```
+
+```release-note:enhancement
+`data-source/davinci_application`: Added computed `api_key_hashes.prod`, `api_key_hashes.test`, and `oauth.values.client_secret_hash` comparison metadata when supplied by the API. These are SHA-256 fingerprints, not credentials used for authentication.
+```
+
+```release-note:breaking-change
+`data-source/davinci_applications`: Removed the read-only `api_keys` and `oauth.values.client_secret` attributes from application elements. Downstream references to these secret outputs must migrate to an alternative source for credentials. Historical Terraform state files and backups may contain cleartext secrets and must be handled securely.
+```
+
+```release-note:enhancement
+`data-source/davinci_applications`: Added computed `api_key_hashes.prod`, `api_key_hashes.test`, and `oauth.values.client_secret_hash` comparison metadata to each application element when supplied by the API. These are SHA-256 fingerprints, not credentials used for authentication.
+```

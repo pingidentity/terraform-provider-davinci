@@ -161,8 +161,8 @@ github.com/pjbgf/sha1cd v0.7.0/go.mod h1:pKR5Li+qTCo+ebqITZfwPlJGoCFCvSO00qxjbNt
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/rogpeppe/go-internal v1.16.0 h1:O9DK+vNMDVGLr2BeZqmpLeMjiMNkuXfcqntWbZV6S5g=
 github.com/rogpeppe/go-internal v1.16.0/go.mod h1:DrUVZyrJU+txYW5/1kwtXQSMFio52ZOxX7yM1VHvnxs=
-github.com/samir-gandhi/davinci-client-go v0.14.0 h1:ZF2bQXwUly/7Q+AnIO9lqjVlEkSCloX6kcImngR7Dxc=
-github.com/samir-gandhi/davinci-client-go v0.14.0/go.mod h1:/12KKDJyNUxSUQEaF1EHCJx/PD7nHTBEGsuGNXjpPsU=
+github.com/samir-gandhi/davinci-client-go v0.15.0 h1:Ox+VFmtS2OQ4q2SFq7I3JQvgzHmwF+nkRZStD9BFFF8=
+github.com/samir-gandhi/davinci-client-go v0.15.0/go.mod h1:/12KKDJyNUxSUQEaF1EHCJx/PD7nHTBEGsuGNXjpPsU=
 github.com/sergi/go-diff v1.4.0 h1:n/SP9D5ad1fORl+llWyN+D6qoUETXNZARKjyY2/KVCw=
 github.com/sergi/go-diff v1.4.0/go.mod h1:A0bzQcvG0E7Rwjx0REVgAGH58e96+X0MeOfepqsbeW4=
 github.com/skeema/knownhosts v1.3.1 h1:X2osQ+RAjK76shCbvhHHHVl3ZlgDm8apHEHFqRjnBY8=

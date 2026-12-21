@@ -13,7 +13,7 @@ require (
 	github.com/hashicorp/terraform-plugin-sdk/v2 v2.41.1
 	github.com/patrickcping/pingone-go-sdk-v2 v0.15.0
 	github.com/patrickcping/pingone-go-sdk-v2/management v0.77.0
-	github.com/samir-gandhi/davinci-client-go v0.14.0
+	github.com/samir-gandhi/davinci-client-go v0.15.0
 )
 
 require (

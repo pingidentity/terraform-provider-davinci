@@ -50,7 +50,7 @@ Optional:
 Read-Only:
 
 - `api_key_enabled` (Boolean)
-- `api_keys` (Map of String)
+- `api_key_hashes` (Map of String)
 - `created_date` (Number)
 - `customer_id` (String)
 - `environment_id` (String)
@@ -78,7 +78,7 @@ Read-Only:
 
 - `allowed_grants` (Set of String)
 - `allowed_scopes` (Set of String)
-- `client_secret` (String)
+- `client_secret_hash` (String)
 - `enabled` (Boolean)
 - `enforce_signed_request_openid` (Boolean)
 - `logout_uris` (Set of String)

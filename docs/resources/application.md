@@ -80,7 +80,7 @@ resource "davinci_application_flow_policy" "registration_flow_policy" {
 
 ### Read-Only
 
-- `api_keys` (Map of String) A map of strings that represents the application's API Key.
+- `api_key_hashes` (Map of String) A map of SHA-256 fingerprints for the application's `prod` and `test` API keys, in `sha256:<64 hex characters>` format.
 - `created_date` (Number) Resource creation date as epoch.
 - `customer_id` (String) An ID that represents the customer tenant.
 - `id` (String) The ID of this resource.
@@ -111,7 +111,7 @@ Optional:
 
 Read-Only:
 
-- `client_secret` (String, Sensitive) The client secret for the OIDC application.
+- `client_secret_hash` (String) The SHA-256 fingerprint of the OAuth client secret in `sha256:<64 hex characters>` format.
 
 
 
