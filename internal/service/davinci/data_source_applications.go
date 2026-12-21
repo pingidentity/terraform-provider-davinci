@@ -17,7 +17,7 @@ import (
 
 func DataSourceApplications() *schema.Resource {
 	return &schema.Resource{
-		DeprecationMessage: "This data source is deprecated and will be removed in a future release. Use the `pingone_davinci_application` data source in the PingOne Terraform provider instead (https://registry.terraform.io/providers/pingidentity/pingone/latest/docs/data-sources/davinci_applications). For more information, see https://github.com/pingidentity/terraform-provider-davinci/issues/601. The read-only credential attributes `api_keys` and `oauth.values.client_secret` have been replaced by `api_key_hashes` and `oauth.values.client_secret_hash`. Hashes cannot be used for authentication; update references before upgrading. Historical state files/backups can contain cleartext credentials and must be handled securely.",
+		DeprecationMessage: "This data source is deprecated and will be removed in a future release. Use the `pingone_davinci_application` data source in the PingOne Terraform provider instead (https://registry.terraform.io/providers/pingidentity/pingone/latest/docs/data-sources/davinci_applications). For more information, see https://github.com/pingidentity/terraform-provider-davinci/issues/601.",
 		ReadContext:        dataSourceApplicationsRead,
 		Schema: map[string]*schema.Schema{
 			"environment_id": {
@@ -65,7 +65,7 @@ func DataSourceApplications() *schema.Resource {
 						"api_key_hashes": {
 							Type:        schema.TypeMap,
 							Computed:    true,
-							Description: "A map of SHA-256 fingerprints for the application's `prod` and `test` API keys, in `sha256:<64 hex characters>` format. Empty when not supplied by the API.",
+							Description: "A map of SHA-256 fingerprints for the application's `prod` and `test` API keys, in `sha256:<64 hex characters>` format.",
 							Elem: &schema.Schema{
 								Type: schema.TypeString,
 							},
@@ -229,7 +229,7 @@ func DataSourceApplications() *schema.Resource {
 												"client_secret_hash": {
 													Type:        schema.TypeString,
 													Computed:    true,
-													Description: "The SHA-256 fingerprint of the OAuth client secret in `sha256:<64 hex characters>` format. Empty when not supplied by the API.",
+													Description: "The SHA-256 fingerprint of the OAuth client secret in `sha256:<64 hex characters>` format.",
 												},
 												"enforce_signed_request_openid": {
 													Type:        schema.TypeBool,
