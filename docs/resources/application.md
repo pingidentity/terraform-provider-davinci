@@ -14,8 +14,6 @@ description: |-
 
 ~> DaVinci Application Flow Policies are managed as individual resources. Review the migration guidance here: https://registry.terraform.io/providers/pingidentity/davinci/latest/docs/guides/migrate-application-flow-policy
 
-~> **Breaking change:** The read-only `api_keys` and `oauth.values.client_secret` attributes have been removed and replaced with `api_key_hashes` and `oauth.values.client_secret_hash`. These fingerprints do not authenticate to PingOne. Update dependent output references before upgrading. Historical Terraform state files and backups may contain plaintext credentials and must be handled securely.
-
 ## Example Usage
 
 ```terraform
@@ -82,7 +80,7 @@ resource "davinci_application_flow_policy" "registration_flow_policy" {
 
 ### Read-Only
 
-- `api_key_hashes` (Map of String) A map of SHA-256 fingerprints for the application's `prod` and `test` API keys, in `sha256:<64 hex characters>` format. Empty when not supplied by the API.
+- `api_key_hashes` (Map of String) A map of SHA-256 fingerprints for the application's `prod` and `test` API keys, in `sha256:<64 hex characters>` format.
 - `created_date` (Number) Resource creation date as epoch.
 - `customer_id` (String) An ID that represents the customer tenant.
 - `id` (String) The ID of this resource.
@@ -113,7 +111,7 @@ Optional:
 
 Read-Only:
 
-- `client_secret_hash` (String) The SHA-256 fingerprint of the OAuth client secret in `sha256:<64 hex characters>` format. Empty when not supplied by the API.
+- `client_secret_hash` (String) The SHA-256 fingerprint of the OAuth client secret in `sha256:<64 hex characters>` format.
 
 
 

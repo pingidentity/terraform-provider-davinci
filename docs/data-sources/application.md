@@ -12,8 +12,6 @@ description: |-
 
 !> **Data Source Deprecation Notice** **This data source is now deprecated as of April 2026.** Use the [`pingone_davinci_application` data source in the PingOne Terraform provider](https://registry.terraform.io/providers/pingidentity/pingone/latest/docs/data-sources/davinci_applications) instead. Migration guidance can be found in the [Migrate from Legacy DaVinci Provider](https://registry.terraform.io/providers/pingidentity/davinci/latest/docs/guides/migrate-from-legacy-provider) guide.
 
-~> **Breaking change:** The read-only `api_keys` and `oauth.values.client_secret` attributes have been removed and replaced with `api_key_hashes` and `oauth.values.client_secret_hash`. These fingerprints do not authenticate to PingOne. Update dependent output references before upgrading. Historical Terraform state files and backups may contain plaintext credentials and must be handled securely.
-
 ## Example Usage
 
 ```terraform
@@ -42,7 +40,7 @@ output "davinci_app_one_key" {
 ### Read-Only
 
 - `api_key_enabled` (Boolean) A boolean that specifies whether the API key is enabled for the application.
-- `api_key_hashes` (Map of String) A map of SHA-256 fingerprints for the application's `prod` and `test` API keys, in `sha256:<64 hex characters>` format. Empty when not supplied by the API.
+- `api_key_hashes` (Map of String) A map of SHA-256 fingerprints for the application's `prod` and `test` API keys, in `sha256:<64 hex characters>` format.
 - `created_date` (Number) Resource creation date as epoch.
 - `customer_id` (String) An ID that represents the customer tenant.
 - `metadata` (Map of String) Application Metadata.
