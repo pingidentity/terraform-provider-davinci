@@ -65,7 +65,7 @@ func testAccDataSourceConnections_AllConnections(t *testing.T, withBootstrapConf
 						"property.0.value": regexp.MustCompile(`^\*{6}$`),
 						"property.1.name":  regexp.MustCompile(`^recaptchaSiteKey$`),
 						"property.1.type":  regexp.MustCompile(`^string$`),
-						"property.1.value": regexp.MustCompile(`^test2$`),
+						"property.1.value": regexp.MustCompile(`^\*{6}$`),
 					}),
 					resource.TestMatchTypeSetElemNestedAttrs(dataSourceFullName, "connections.*", map[string]*regexp.Regexp{
 						"id":           verify.P1DVResourceIDRegexpFullString,
@@ -118,11 +118,10 @@ func testAccDataSourceConnections_FilteredConnections(t *testing.T, withBootstra
 
 	hcl := testAccDataSourceConnections_FilteredConnections_Hcl(resourceName, name, withBootstrapConfig)
 
-	var connectionsCountRegex *regexp.Regexp
+	connectionsCountRegex := regexp.MustCompile(`^2$`)
 	if withBootstrapConfig {
-		connectionsCountRegex = regexp.MustCompile(`^3$`)
-	} else {
-		connectionsCountRegex = regexp.MustCompile(`^2$`)
+		// Bootstrap environments may include an additional built-in HTTP connection.
+		connectionsCountRegex = regexp.MustCompile(`^[23]$`)
 	}
 
 	resource.ParallelTest(t, resource.TestCase{
@@ -155,7 +154,7 @@ func testAccDataSourceConnections_FilteredConnections(t *testing.T, withBootstra
 						"property.0.value": regexp.MustCompile(`^\*{6}$`),
 						"property.1.name":  regexp.MustCompile(`^recaptchaSiteKey$`),
 						"property.1.type":  regexp.MustCompile(`^string$`),
-						"property.1.value": regexp.MustCompile(`^test2$`),
+						"property.1.value": regexp.MustCompile(`^\*{6}$`),
 					}),
 					resource.TestMatchTypeSetElemNestedAttrs(dataSourceFullName, "connections.*", map[string]*regexp.Regexp{
 						"id":           verify.P1DVResourceIDRegexpFullString,

@@ -1,4 +1,16 @@
-## 0.6.0 (20 April 2026)
+## 0.7.0 (Unreleased)
+
+NOTES:
+
+* Update Connector Reference Guide (01 December 2026). ([#644](https://github.com/pingidentity/terraform-provider-davinci/issues/644))
+* Upgraded go version to 1.26.10 ([#666](https://github.com/pingidentity/terraform-provider-davinci/issues/666))
+* bump `github.com/hashicorp/terraform-plugin-log` v0.10.0 => v0.11.0 ([#669](https://github.com/pingidentity/terraform-provider-davinci/issues/669))
+* bump `github.com/hashicorp/terraform-plugin-sdk/v2` v2.40.0 => v2.41.1 ([#669](https://github.com/pingidentity/terraform-provider-davinci/issues/669))
+* bump `github.com/patrickcping/pingone-go-sdk-v2/management` v0.69.0 => v0.77.0 ([#669](https://github.com/pingidentity/terraform-provider-davinci/issues/669))
+* bump `github.com/patrickcping/pingone-go-sdk-v2` v0.14.13 => v0.15.0 ([#669](https://github.com/pingidentity/terraform-provider-davinci/issues/669))
+* bump `github.com/samir-gandhi/davinci-client-go` v0.13.0 => v0.14.0 ([#669](https://github.com/pingidentity/terraform-provider-davinci/issues/669))
+
+## 0.6.0 (08 May 2026)
 
 NOTES:
 

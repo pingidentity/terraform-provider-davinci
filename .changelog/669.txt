@@ -1,0 +1,19 @@
+```release-note:note
+bump `github.com/hashicorp/terraform-plugin-log` v0.10.0 => v0.11.0
+```
+
+```release-note:note
+bump `github.com/hashicorp/terraform-plugin-sdk/v2` v2.40.0 => v2.41.1
+```
+
+```release-note:note
+bump `github.com/patrickcping/pingone-go-sdk-v2` v0.14.13 => v0.15.0
+```
+
+```release-note:note
+bump `github.com/patrickcping/pingone-go-sdk-v2/management` v0.69.0 => v0.77.0
+```
+
+```release-note:note
+bump `github.com/samir-gandhi/davinci-client-go` v0.13.0 => v0.14.0
+```

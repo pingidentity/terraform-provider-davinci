@@ -37,7 +37,7 @@ terraform {
   required_providers {
     davinci = {
       source  = "pingidentity/davinci"
-      version = "~> 0.5"
+      version = "~> 0.7"
     }
   }
 }
@@ -57,7 +57,7 @@ terraform {
   required_providers {
     davinci = {
       source  = "pingidentity/davinci"
-      version = "~> 0.5"
+      version = "~> 0.7"
     }
   }
 }
@@ -87,7 +87,7 @@ terraform {
   required_providers {
     davinci = {
       source  = "pingidentity/davinci"
-      version = "~> 0.5"
+      version = "~> 0.7"
     }
     pingone = {
       source  = "pingidentity/pingone"

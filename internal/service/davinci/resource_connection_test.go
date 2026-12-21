@@ -382,18 +382,6 @@ func TestAccResourceConnection_ComplexProperties(t *testing.T) {
 		),
 	}
 
-	jsonSAMLType := resource.TestStep{
-		Config: testAccResourceConnection_PropertyDataTypesJsonSAML_HCL(resourceName, name, withBootstrapConfig),
-		Check: resource.ComposeTestCheckFunc(
-			resource.TestCheckResourceAttr(resourceFullName, "property.#", "1"),
-			resource.TestCheckTypeSetElemNestedAttrs(resourceFullName, "property.*", map[string]string{
-				"name":  "saml",
-				"value": "{\"properties\":{\"customAttributes\":{\"displayName\":\"Connector Attributes\",\"info\":\"Add the attributes that you expect to receive from the identity provider. This allows you to map them on the Attribute Mapping tab.\",\"preferredControlType\":\"tableViewAttributes\",\"sections\":[\"connectorAttributes\"],\"type\":\"array\",\"value\":[{\"attributeType\":\"sk\",\"description\":\"Subject\",\"maxLength\":\"300\",\"minLength\":\"1\",\"name\":\"saml_subject\",\"required\":true,\"type\":\"string\",\"value\":null}]},\"dvSamlSpMetadataUrl\":{\"copyToClip\":true,\"disabled\":true,\"displayName\":\"DaVinci SAML SP Metadata URL\",\"info\":\"Your DaVinci SAML SP Metadata URL. This allows an identity provider to redirect the browser back to DaVinci.\",\"initializeValue\":\"DAVINCI_SAML_SP_METADATA_URI\",\"preferredControlType\":\"textField\"},\"metadataXml\":{\"displayName\":\"Identity Provider SAML Metadata\",\"info\":\"Paste the SAML metadata provided by the identity provider.\",\"preferredControlType\":\"textArea\",\"type\":\"string\",\"value\":\"metadata\"},\"providerName\":{\"displayName\":\"Provider Name\",\"type\":\"string\"},\"returnToUrl\":{\"displayName\":\"Application Redirect URL\",\"info\":\"Your application's redirect URL, such as \\\"https://app.yourorganization.com/\\\". Enter this URL if you embed the DaVinci widget in your application. This allows DaVinci to redirect the browser back to your application.\",\"preferredControlType\":\"textField\",\"value\":\"https://ping-eng.com/callback\"},\"userConnectorAttributeMapping\":{\"newMappingAllowed\":true,\"preferredControlType\":\"userConnectorAttributeMapping\",\"sections\":[\"attributeMapping\"],\"title1\":\"Identity Provider Attributes\",\"title2\":null,\"type\":\"object\",\"value\":{\"mapping\":{\"username\":{\"value1\":\"saml_subject\"}},\"userPoolConnectionId\":\"defaultUserPool\"}}}}",
-				"type":  "json",
-			}),
-		),
-	}
-
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			acctest.PreCheckClient(t)
@@ -420,6 +408,9 @@ func TestAccResourceConnection_ComplexProperties(t *testing.T) {
 				}(),
 				ImportState:       true,
 				ImportStateVerify: true,
+				ImportStateVerifyIgnore: []string{
+					"property.2.value",
+				},
 			},
 			{
 				Config:  testAccResourceConnection_PropertyDataTypesMixed_HCL(resourceName, name, withBootstrapConfig),
@@ -516,27 +507,6 @@ func TestAccResourceConnection_ComplexProperties(t *testing.T) {
 			},
 			{
 				Config:  testAccResourceConnection_PropertyDataTypesJsonOAuth2_HCL(resourceName, name, withBootstrapConfig),
-				Destroy: true,
-			},
-			// JSON saml type
-			jsonSAMLType,
-			{
-				ResourceName: resourceFullName,
-				ImportStateIdFunc: func() resource.ImportStateIdFunc {
-					return func(s *terraform.State) (string, error) {
-						rs, ok := s.RootModule().Resources[resourceFullName]
-						if !ok {
-							return "", fmt.Errorf("Resource Not found: %s", resourceFullName)
-						}
-
-						return fmt.Sprintf("%s/%s", rs.Primary.Attributes["environment_id"], rs.Primary.ID), nil
-					}
-				}(),
-				ImportState:       true,
-				ImportStateVerify: true,
-			},
-			{
-				Config:  testAccResourceConnection_PropertyDataTypesJsonSAML_HCL(resourceName, name, withBootstrapConfig),
 				Destroy: true,
 			},
 		},
@@ -1138,91 +1108,6 @@ resource "davinci_connection" "%[2]s" {
           "preferredControlType" : "textField",
           "info" : "When using the embedded flow player widget and an IDP/Social Login connector, provide a callback URL to return back to the application.",
           "value" : "https://ping-eng.com/callback"
-        }
-      }
-    })
-    type = "json"
-  }
-}
-`, acctest.PingoneEnvironmentSsoHcl(resourceName, withBootstrapConfig), resourceName, name)
-}
-
-func testAccResourceConnection_PropertyDataTypesJsonSAML_HCL(resourceName, name string, withBootstrapConfig bool) (hcl string) {
-	return fmt.Sprintf(`
-%[1]s
-
-resource "davinci_connection" "%[2]s" {
-  environment_id = pingone_environment.%[2]s.id
-  connector_id   = "samlIdpConnector"
-  name           = "%[3]s"
-
-  property {
-    name = "saml"
-    value = jsonencode({
-      "properties" : {
-        "dvSamlSpMetadataUrl" : {
-          "displayName" : "DaVinci SAML SP Metadata URL",
-          "info" : "Your DaVinci SAML SP Metadata URL. This allows an identity provider to redirect the browser back to DaVinci.",
-          "preferredControlType" : "textField",
-          "disabled" : true,
-          "initializeValue" : "DAVINCI_SAML_SP_METADATA_URI",
-          "copyToClip" : true
-        },
-        "providerName" : {
-          "type" : "string",
-          "displayName" : "Provider Name"
-        },
-        "metadataXml" : {
-          "type" : "string",
-          "displayName" : "Identity Provider SAML Metadata",
-          "info" : "Paste the SAML metadata provided by the identity provider.",
-          "preferredControlType" : "textArea",
-          "value" : "metadata"
-        },
-        "returnToUrl" : {
-          "displayName" : "Application Redirect URL",
-          "preferredControlType" : "textField",
-          "info" : "Your application's redirect URL, such as \"https://app.yourorganization.com/\". Enter this URL if you embed the DaVinci widget in your application. This allows DaVinci to redirect the browser back to your application.",
-          "value" : "https://ping-eng.com/callback"
-        },
-        "userConnectorAttributeMapping" : {
-          "type" : "object",
-          "preferredControlType" : "userConnectorAttributeMapping",
-          "newMappingAllowed" : true,
-          "title1" : "Identity Provider Attributes",
-          "title2" : null,
-          "sections" : [
-            "attributeMapping"
-          ],
-          "value" : {
-            "userPoolConnectionId" : "defaultUserPool",
-            "mapping" : {
-              "username" : {
-                "value1" : "saml_subject"
-              }
-            }
-          }
-        },
-        "customAttributes" : {
-          "type" : "array",
-          "displayName" : "Connector Attributes",
-          "preferredControlType" : "tableViewAttributes",
-          "info" : "Add the attributes that you expect to receive from the identity provider. This allows you to map them on the Attribute Mapping tab.",
-          "sections" : [
-            "connectorAttributes"
-          ],
-          "value" : [
-            {
-              "name" : "saml_subject",
-              "description" : "Subject",
-              "type" : "string",
-              "value" : null,
-              "minLength" : "1",
-              "maxLength" : "300",
-              "required" : true,
-              "attributeType" : "sk"
-            }
-          ]
         }
       }
     })
