@@ -1,5 +1,11 @@
 ## 0.7.0 (Unreleased)
 
+BREAKING CHANGES:
+
+* `data-source/davinci_application`: Removed the read-only `api_keys` and `oauth.values.client_secret` attributes. Downstream references to these secret outputs must migrate to an alternative source for credentials. Historical Terraform state files and backups may contain cleartext secrets and must be handled securely. ([#645](https://github.com/pingidentity/terraform-provider-davinci/issues/645))
+* `data-source/davinci_applications`: Removed the read-only `api_keys` and `oauth.values.client_secret` attributes from application elements. Downstream references to these secret outputs must migrate to an alternative source for credentials. Historical Terraform state files and backups may contain cleartext secrets and must be handled securely. ([#645](https://github.com/pingidentity/terraform-provider-davinci/issues/645))
+* `resource/davinci_application`: Removed the read-only `api_keys` and `oauth.values.client_secret` attributes. Downstream references to these secret outputs must migrate to an alternative source for credentials. Historical Terraform state files and backups may contain cleartext secrets and must be handled securely. ([#645](https://github.com/pingidentity/terraform-provider-davinci/issues/645))
+
 NOTES:
 
 * Update Connector Reference Guide (01 December 2026). ([#644](https://github.com/pingidentity/terraform-provider-davinci/issues/644))
@@ -9,6 +15,12 @@ NOTES:
 * bump `github.com/patrickcping/pingone-go-sdk-v2/management` v0.69.0 => v0.77.0 ([#669](https://github.com/pingidentity/terraform-provider-davinci/issues/669))
 * bump `github.com/patrickcping/pingone-go-sdk-v2` v0.14.13 => v0.15.0 ([#669](https://github.com/pingidentity/terraform-provider-davinci/issues/669))
 * bump `github.com/samir-gandhi/davinci-client-go` v0.13.0 => v0.14.0 ([#669](https://github.com/pingidentity/terraform-provider-davinci/issues/669))
+
+ENHANCEMENTS:
+
+* `data-source/davinci_application`: Added computed `api_key_hashes.prod`, `api_key_hashes.test`, and `oauth.values.client_secret_hash` comparison metadata when supplied by the API. These are SHA-256 fingerprints, not credentials used for authentication. ([#645](https://github.com/pingidentity/terraform-provider-davinci/issues/645))
+* `data-source/davinci_applications`: Added computed `api_key_hashes.prod`, `api_key_hashes.test`, and `oauth.values.client_secret_hash` comparison metadata to each application element when supplied by the API. These are SHA-256 fingerprints, not credentials used for authentication. ([#645](https://github.com/pingidentity/terraform-provider-davinci/issues/645))
+* `resource/davinci_application`: Added computed `api_key_hashes.prod`, `api_key_hashes.test`, and `oauth.values.client_secret_hash` comparison metadata when supplied by the API. These are SHA-256 fingerprints, not credentials used for authentication. ([#645](https://github.com/pingidentity/terraform-provider-davinci/issues/645))
 
 ## 0.6.0 (08 May 2026)
 
