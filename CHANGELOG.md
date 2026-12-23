@@ -1,4 +1,4 @@
-## 0.7.0 (Unreleased)
+## 0.7.0 (23 December 2026)
 
 BREAKING CHANGES:
 
