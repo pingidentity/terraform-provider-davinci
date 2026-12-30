@@ -2,7 +2,7 @@ module github.com/pingidentity/terraform-provider-davinci/dvgenerate
 
 go 1.26.10
 
-require github.com/samir-gandhi/davinci-client-go v0.14.0
+require github.com/samir-gandhi/davinci-client-go v0.15.0
 
 require (
 	github.com/gabriel-vasile/mimetype v1.4.17 // indirect
